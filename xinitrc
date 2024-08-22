@@ -50,6 +50,7 @@ case $session in
                 exec leftwm
                 ;;
         kde | plasma)
+                export DESKTOP_SESSION=plasma
                 exec startplasma-x11
                 ;;
         *)

@@ -48,7 +48,7 @@ if status is-interactive
         alias r 'ranger'
         alias cat 'bat'
         alias j 'jobs'
-        alias jj 'kill (jobs -p); commandline -f repaint'
+        alias jj 'kill (jobs -p)'
 
         # Sudo
         alias sc 'sudo systemctl'
@@ -65,11 +65,10 @@ if status is-interactive
         alias animvid-gpu 'xwinwrap -g 1920x1080 -ov -ni -s -nf -un -fs -b -- mpv --hwdec=vdpau --vo=gpu --gpu-context=x11 -wid WID --loop --no-border --no-config --no-window-dragging --no-input-default-bindings --no-osd-bar --no-sub --no-audio'
 
         # Trash
-        alias t 'trashy'
-        alias tl 'trashy list'
-        alias te 'trashy empty'
-        alias ts 'trashy size'
-        alias tre 'trashy restore'
+        alias tl 't list'
+        alias te 't empty'
+        alias ts 't size'
+        alias tre 't restore'
 
         # Brightness
         function kl --description "Keyboard led control"
@@ -126,10 +125,6 @@ if status is-interactive
                 xclip -selection c
         end
 
-        function rs --description "Run a program in the background silently"
-                $argv &>/dev/null &
-        end
-
         function makedir --description "Make a new directory and cd into it"
                 mkdir -p "$argv" && cd "$argv"
         end
@@ -166,7 +161,7 @@ if status is-interactive
         end
 
         function hi --description "Search history file for a command"
-                history | fzf --no-sort --exact --no-mouse | read -l result
+                history | fzf --no-sort --exact --no-mouse --tmux 80%,60% --reverse | read -l result
 
                 if test $result
                         commandline -rb $result
@@ -188,7 +183,10 @@ if status is-interactive
 
         # Zathura
         function za --description "Open documents with zathura and fzf"
-                zathura ( find ~/Documents/Library/ -type f | fzf ) &>/dev/null &
+                set result ( find ~/Documents/Library/ -type f | fzf --tmux 80%,60% --reverse --no-mouse )
+                if test $status -eq 0
+                        zathura $result &>/dev/null &; disown
+                end
         end
 
         # Nvidia proprietary drivers
@@ -208,7 +206,13 @@ if status is-interactive
         bind --mode insert \em 'cmus; commandline -f repaint'
         bind --mode insert \er 'ranger; commandline -f repaint'
         bind --mode insert \ee 'nvim .; commandline -f repaint'
+        bind --mode insert \ew 'rs brave; commandline -f repaint'
         bind --mode insert \et 'tmux new-session -A -s "MAINFRAME"; commandline -f repaint'
+        bind --mode insert \ek 'kl; commandline -f repaint'
+        bind --mode insert \eh 'hi; commandline -f repaint'
+        bind --mode insert \ed 'za; commandline -f repaint'
+        bind --mode insert \ey 'yazi; commandline -f repaint'
+        bind --mode insert \ej 'jobs; echo; commandline -f repaint'
         bind --mode insert --sets-mode default kj 'commandline -f repaint'
         bind --mode insert --sets-mode default kk 'commandline -f repaint'
         # bind --mode insert --sets-mode default jj 'commandline -f repaint'

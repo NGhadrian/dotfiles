@@ -36,19 +36,23 @@ TERM = "xterm-256color"
 size = 8.0
 
 [font.bold]
-family = "ComicShannsMono Nerd Font Mono"
+# family = "ComicShannsMono Nerd Font Mono"
+family = "JetBrainsMono Nerd Font"
 style = "Bold"
 
 [font.bold_italic]
-family = "ComicShannsMono Nerd Font Mono"
+# family = "ComicShannsMono Nerd Font Mono"
+family = "JetBrainsMono Nerd Font"
 style = "Bold Italic"
 
 [font.italic]
-family = "ComicShannsMono Nerd Font Mono"
+# family = "ComicShannsMono Nerd Font Mono"
+family = "JetBrainsMono Nerd Font"
 style = "Italic"
 
 [font.normal]
-family = "ComicShannsMono Nerd Font Mono"
+# family = "ComicShannsMono Nerd Font Mono"
+family = "JetBrainsMono Nerd Font"
 style = "Regular"
 
 [font.offset]

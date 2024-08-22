@@ -9,18 +9,20 @@ sort_sensitive = false
 sort_reverse 	 = false
 sort_dir_first = true
 sort_translit  = false
-linemode       = "none"
+linemode       = "size"
 show_hidden    = false
 show_symlink   = true
 scrolloff      = 5
+mouse_events   = [ "click", "scroll" ]
+title_format   = "Yazi: {cwd}"
 
 [preview]
 tab_size        = 2
-max_width       = 600
+max_width       = 900
 max_height      = 900
-cache_dir       = ""
+cache_dir       = "~/Trash/.previews/"
 image_filter    = "triangle"
-image_quality   = 75
+image_quality   = 50
 sixel_fraction  = 15
 ueberzug_scale  = 1
 ueberzug_offset = [ 0, 0, 0, 0 ]
@@ -30,7 +32,10 @@ edit = [
 	{ run = '${EDITOR:=vim} "$@"', desc = "$EDITOR", block = true, for = "unix" },
 ]
 image = [
-	{ run = 'feh --geometry 1920x1080 --scale-down --image-bg black --action1 "trashy %F" --action2 "savefeh %F" --action3 "trashy restore %F" -- "$@"', desc = "Image viewer", for = "linux" },
+	{ run = 'feh --geometry 1920x1080 --scale-down --image-bg black --action1 "t %F" --action2 "savefeh %F" --action3 "t restore %F" -- "$@"', desc = "Image viewer", for = "linux" },
+]
+fe = [
+	{ run = 'fe', desc = "Image viewer", for = "linux" },
 ]
 open = [
 	{ run = 'xdg-open "$@"',                desc = "Open", for = "linux" },
@@ -44,23 +49,33 @@ extract = [
 play = [
 	{ run = 'mpv --force-window "$@"', orphan = true, for = "unix" },
 ]
+pdf = [
+	{ run = 'zathura "$@"', desc = "Pdf and epub viewer", for = "unix" },
+]
 
 [open]
 rules = [
+	# PDF, epub
+	{ name = "*.pdf", use = [ "pdf", "open" ] },
+	{ name = "*.epub", use = [ "pdf", "open" ] },
+	# Folder
 	{ name = "*/", use = [ "edit", "open", "reveal" ] },
-
-	{ mime = "text/*",          use = [ "edit" ] },
-	{ mime = "image/*",         use = [ "image" ] },
-	{ mime = "{audio,video}/*", use = [ "play" ] },
-	{ mime = "inode/x-empty",   use = [ "edit", "reveal" ] },
-
+	# Text
+	{ mime = "text/*", use = [ "edit", "reveal" ] },
+	# Image
+	{ mime = "image/*", use = [ "fe", "image", "reveal" ] },
+	# Media
+	{ mime = "{audio,video}/*", use = [ "play", "reveal" ] },
+	# Archive
 	{ mime = "application/{,g}zip", use = [ "extract", "reveal" ] },
 	{ mime = "application/x-{tar,bzip*,7z-compressed,xz,rar}", use = [ "extract", "reveal" ] },
-
-	{ mime = "application/json", use = [ "edit", "reveal" ] },
-	{ mime = "*/javascript",     use = [ "edit", "reveal" ] },
-
-	{ mime = "*", use = [ "open", "reveal" ] },
+	# JSON
+	{ mime = "application/{json,x-ndjson}", use = [ "edit", "reveal" ] },
+	{ mime = "*/javascript", use = [ "edit", "reveal" ] },
+	# Empty file
+	{ mime = "inode/x-empty", use = [ "edit", "reveal" ] },
+	# Fallback
+	{ name = "*", use = [ "open", "reveal" ] },
 ]
 
 [tasks]
@@ -71,7 +86,51 @@ image_alloc      = 536870912  # 512MB
 image_bound      = [ 0, 0 ]
 suppress_preload = false
 
+[plugin]
+
+fetchers = [
+	# Mimetype
+	{ id = "mime", name = "*", run = "mime", if = "!mime", prio = "high" },
+]
+preloaders = [
+	# Image
+	{ mime = "image/{avif,hei?,jxl,svg+xml}", run = "magick" },
+	{ mime = "image/*", run = "image" },
+	# Video
+	{ mime = "video/*", run = "video" },
+	# PDF
+	{ mime = "application/pdf", run = "pdf" },
+	# Font
+	{ mime = "font/*", run = "font" },
+	{ mime = "application/vnd.ms-opentype", run = "font" },
+]
+previewers = [
+	{ name = "*/", run = "folder", sync = true },
+	# Code
+	{ mime = "text/*", run = "code" },
+	{ mime = "*/{xml,javascript,x-wine-extension-ini}", run = "code" },
+	# JSON
+	{ mime = "application/{json,x-ndjson}", run = "json" },
+	# Image
+	{ mime = "image/{avif,hei?,jxl,svg+xml}", run = "magick" },
+	{ mime = "image/*", run = "image" },
+	# Video
+	{ mime = "video/*", run = "video" },
+	# PDF
+	{ mime = "application/pdf", run = "pdf" },
+	# Archive
+	{ mime = "application/{,g}zip", run = "archive" },
+	{ mime = "application/x-{tar,bzip*,7z-compressed,xz,rar,iso9660-image}", run = "archive" },
+	# Font
+	{ mime = "font/*", run = "font" },
+	{ mime = "application/vnd.ms-opentype", run = "font" },
+	# Fallback
+	{ name = "*", run = "file" },
+]
+
 [input]
+cursor_blink = false
+
 # cd
 cd_title  = "Change directory:"
 cd_origin = "top-center"
