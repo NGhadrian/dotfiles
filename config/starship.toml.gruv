@@ -6,20 +6,20 @@
 # [│](bold green)$directory$rust$package
 # [└─>](bold green) '''
 format = """
-[ ░▒▓](#9a6f18)\
+[ ░▒▓](#3a3a3a)\
 $username\
-[ ](fg:#9a6f18 bg:#6e4f11)\
+[ ](fg:#3a3a3a bg:#282828)\
 $directory\
-[ ](fg:#6e4f11 bg:#9a6f18)\
+[ ](fg:#282828 bg:#3a3a3a)\
 $git_branch\
 $git_status\
-[ ](fg:#9a6f18 bg:#6e4f11)\
+[ ](fg:#3a3a3a bg:#282828)\
 $battery\
-[ ](fg:#6e4f11 bg:#9a6f18)\
+[ ](fg:#282828 bg:#3a3a3a)\
 $time\
-[ ](fg:#9a6f18 bg:#6e4f11)\
+[ ](fg:#3a3a3a bg:#282828)\
 $cmd_duration\
-[ ](fg:#6e4f11)
+[ ](fg:#282828)
 $jobs\
 $custom\
 $character
@@ -42,7 +42,7 @@ add_newline = false
 
 [username]
 show_always = true
-style_user = "bg:#9a6f18 fg:white"
+style_user = "bg:#3a3a3a fg:#d79921"
 style_root = "bg:#9A348E"
 format = '[ $user ](bold $style)'
 disabled = false
@@ -54,25 +54,25 @@ read_only_style = 'red'
 truncation_symbol = ''
 home_symbol = '~'
 truncation_length = 3
-style = "bg:#6e4f11 fg:white"
+style = "bg:#282828 fg:#d79921"
 format = '[$path ❯ ]($style)[$read_only]($read_only_style)'
 
 [git_branch]
 symbol = ""
-format = '[ $symbol $branch ](fg:white bg:#9a6f18)'
+format = '[ $symbol $branch ](fg:#d79921 bg:#3a3a3a)'
 
 [git_status]
 ahead = '⇡${count}'
 diverged = '⇕⇡${ahead_count}⇣${behind_count}'
 behind = '⇣${count}'
-staged = '[++\($count\)](fg:white bg:#9a6f18)'
-format = '[($all_status$ahead_behind )](fg:white bg:#9a6f18)'
+staged = '[++\($count\)](fg:#d79921 bg:#3a3a3a)'
+format = '[($all_status$ahead_behind )](fg:#d79921 bg:#3a3a3a)'
 
 [battery]
 full_symbol = '󰁹'
 charging_symbol = '󰂄'
 discharging_symbol = '󱊣'
-format = '[ $symbol $percentage ](fg:white bg:#6e4f11)'
+format = '[ $symbol $percentage ](fg:#d79921 bg:#282828)'
 
 [[battery.display]]
 threshold = 30
@@ -89,11 +89,11 @@ style = 'bold green'
 [time]
 disabled = false
 time_format = "%R" # Hour:Minute Format
-format = '[  $time ](fg:white bg:#9a6f18)'
+format = '[  $time ](fg:#d79921 bg:#3a3a3a)'
 
 [cmd_duration]
 min_time = 1000
-format = '[$duration](fg:bold white bg:#6e4f11)'
+format = '[$duration](fg:bold #d79921 bg:#282828)'
 show_milliseconds = false
 
 [custom.ranger]
@@ -102,7 +102,7 @@ when = 'test -n "$RANGER_LEVEL"'
 format = '[ $output ](bold purple)'
 
 [jobs]
-style = 'bold white'
+style = 'bold #d79921'
 format = '[$symbol$number ]($style)'
 symbol = '+'
 number_threshold = 1
