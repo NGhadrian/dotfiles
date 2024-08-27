@@ -42,7 +42,7 @@ add_newline = false
 
 [username]
 show_always = true
-style_user = "bg:#3a3a3a fg:#d79921"
+style_user = "bg:#3a3a3a fg:#83af83"
 style_root = "bg:#9A348E"
 format = '[ $user ](bold $style)'
 disabled = false
@@ -72,7 +72,7 @@ format = '[($all_status$ahead_behind )](fg:#d79921 bg:#3a3a3a)'
 full_symbol = '󰁹'
 charging_symbol = '󰂄'
 discharging_symbol = '󱊣'
-format = '[ $symbol $percentage ](fg:#d79921 bg:#282828)'
+format = '[ $symbol $percentage ](fg:#aeae1e bg:#282828)'
 
 [[battery.display]]
 threshold = 30
@@ -89,11 +89,11 @@ style = 'bold green'
 [time]
 disabled = false
 time_format = "%R" # Hour:Minute Format
-format = '[  $time ](fg:#d79921 bg:#3a3a3a)'
+format = '[  $time ](fg:#83af83 bg:#3a3a3a)'
 
 [cmd_duration]
 min_time = 1000
-format = '[$duration](fg:bold #d79921 bg:#282828)'
+format = '[$duration](fg:bold #aeae1e bg:#282828)'
 show_milliseconds = false
 
 [custom.ranger]
@@ -110,5 +110,5 @@ symbol_threshold = 1
 disabled = false
 
 [character]
-success_symbol = "[ λ](bold blue)"
+success_symbol = "[ λ](bold #83af83)"
 error_symbol = "[ ](bold purple)"
