@@ -6,7 +6,7 @@
 
 prepend_keymap = [
         { on   = [ "l" ], run  = "plugin --sync smart-enter" , desc = "Enter the child directory, or open the file" },
-        { on   = [ "<C-s>" ], run  = 'shell "$SHELL" --block --confirm', desc = "Open shell here" },
+        { on   = [ "S" ], run  = 'shell "$SHELL" --block --confirm', desc = "Open shell here" },
         { on   = [ "T" ], run  = "plugin --sync max-preview", desc = "Maximize or restore preview" },
 ]
 
@@ -36,6 +36,7 @@ keymap = [
 	{ on = "<PageDown>",   run = "arrow 100%",  desc = "Move cursor down one page" },
 
 	{ on = [ "g", "g" ], run = "arrow -99999999", desc = "Move cursor to the top" },
+	# { on = [ "g", "l" ], run = "shell --confirm lazygit", desc = "Open Lazygit" },
 	{ on = "G",          run = "arrow 99999999",  desc = "Move cursor to the bottom" },
 
 	# Navigation
@@ -74,17 +75,15 @@ keymap = [
 	{ on = "X",         run = "unyank",                      desc = "Cancel the yank status" },
 	{ on = "d",         run = "remove",                      desc = "Trash selected files" },
 	# { on = "D",         run = "remove --permanently",        desc = "Permanently delete selected files" },
-        { on = [ "D" ], run = [ "escape --visual", '''
-            shell --confirm 't "$@"'
-        ''' ] },
+        { on = "D",         run = '''shell --confirm 't "$@"' ''',        desc = "Send files to trash" },
 	{ on = "a",         run = "create",                      desc = "Create a file (ends with / for directories)" },
 	{ on = "r",         run = "rename --cursor=before_ext",  desc = "Rename selected file(s)" },
 	{ on = ";",         run = "shell --interactive",         desc = "Run a shell command" },
 	{ on = ":",         run = "shell --block --interactive", desc = "Run a shell command (block until finishes)" },
 	{ on = ".",         run = "hidden toggle",               desc = "Toggle the visibility of hidden files" },
 	{ on = "s",         run = "search fd",                   desc = "Search files by name using fd" },
-	{ on = "S",         run = "search rg",                   desc = "Search files by content using ripgrep" },
-	{ on = "<C-s>",     run = "escape --search",             desc = "Cancel the ongoing search" },
+	{ on = "<C-s>",     run = "search rg",                   desc = "Search files by content using ripgrep" },
+	{ on = "S",         run = "escape --search",             desc = "Cancel the ongoing search" },
 	{ on = "z",         run = "plugin zoxide",               desc = "Jump to a directory using zoxide" },
 	{ on = "Z",         run = "plugin fzf",                  desc = "Jump to a directory or reveal a file using fzf" },
 

@@ -26,13 +26,23 @@ if status is-interactive
         alias gb 'git branch'
         alias gc 'git checkout'
 
+        # Grep
+        alias gr 'grep -iE'
+
         # Tmux
         alias ta 'tmux attach'
 
-        # X11 settings
+        # X11
         alias noblackscreen 'xset s off; xset -dpms'
         alias screenoff 'sleep 2; xset dpms force off'
-        alias sx 'startx ~/.xinitrc'
+        alias xserver 'startx ~/.xinitrc'
+
+        # Wayland
+        alias waylandplasma '/usr/lib/plasma-dbus-run-session-if-needed /usr/bin/startplasma-wayland'
+
+        # USB mount
+        alias mu 'udisksctl unmount --block-device /dev/sda1'
+        alias uu 'udisksctl mount --block-device /dev/sda1'
 
         # HDMI monitor
         # alias start-HDMI 'xrandr --output HDMI-1-0 --mode 1366x768 --auto --right-of eDP-1 && sleep 2 && leftwm command SoftReload'
@@ -55,11 +65,11 @@ if status is-interactive
         alias sp 'sudo pacman'
 
         # Neovide
-        alias v 'neovide --maximized'
-        alias vv 'neovide --maximized .'
+        alias v 'neovide'
+        alias vv 'neovide -- +"Telescope oldfiles"'
         # Neovim
         alias n 'nvim'
-        alias nn 'nvim .'
+        alias nn 'nvim +"Telescope oldfiles"'
 
         # Animated background
         alias animvid-gpu 'xwinwrap -g 1920x1080 -ov -ni -s -nf -un -fs -b -- mpv --hwdec=vdpau --vo=gpu --gpu-context=x11 -wid WID --loop --no-border --no-config --no-window-dragging --no-input-default-bindings --no-osd-bar --no-sub --no-audio'
@@ -213,6 +223,8 @@ if status is-interactive
         bind --mode insert \ed 'za; commandline -f repaint'
         bind --mode insert \ey 'yazi; commandline -f repaint'
         bind --mode insert \ej 'jobs; echo; commandline -f repaint'
+        bind --mode insert \ez 'zi; echo; commandline -f repaint'
+        bind --mode insert \el 'echo; l; echo; commandline -f repaint'
         bind --mode insert --sets-mode default kj 'commandline -f repaint'
         bind --mode insert --sets-mode default kk 'commandline -f repaint'
         # bind --mode insert --sets-mode default jj 'commandline -f repaint'

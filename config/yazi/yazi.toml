@@ -6,7 +6,7 @@
 ratio          = [ 1, 3, 4 ]
 sort_by        = "alphabetical"
 sort_sensitive = false
-sort_reverse 	 = false
+sort_reverse   = false
 sort_dir_first = true
 sort_translit  = false
 linemode       = "size"
@@ -35,7 +35,7 @@ image = [
 	{ run = 'feh --geometry 1920x1080 --scale-down --image-bg black --action1 "t %F" --action2 "savefeh %F" --action3 "t restore %F" -- "$@"', desc = "Image viewer", for = "linux" },
 ]
 fe = [
-	{ run = 'fe', desc = "Image viewer", for = "linux" },
+	{ run = 'fe', desc = "fe", for = "linux" },
 ]
 open = [
 	{ run = 'xdg-open "$@"',                desc = "Open", for = "linux" },
@@ -63,7 +63,7 @@ rules = [
 	# Text
 	{ mime = "text/*", use = [ "edit", "reveal" ] },
 	# Image
-	{ mime = "image/*", use = [ "fe", "image", "reveal" ] },
+	{ mime = "image/*", use = [ "image", "fe" ] },
 	# Media
 	{ mime = "{audio,video}/*", use = [ "play", "reveal" ] },
 	# Archive
