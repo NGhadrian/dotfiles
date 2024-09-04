@@ -227,7 +227,6 @@ if status is-interactive
         bind --mode insert \el 'echo; l; echo; commandline -f repaint'
         bind --mode insert --sets-mode default kj 'commandline -f repaint'
         bind --mode insert --sets-mode default kk 'commandline -f repaint'
-        # bind --mode insert --sets-mode default jj 'commandline -f repaint'
 
         bind --mode insert \cf accept-autosuggestion
 
