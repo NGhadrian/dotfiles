@@ -102,7 +102,7 @@ when = 'test -n "$RANGER_LEVEL"'
 format = '[ $output ](bold #aeae1e)'
 
 [jobs]
-style = 'bold #d79921'
+style = 'bold #aeae1e'
 format = '[$symbol$number ]($style)'
 symbol = '+'
 number_threshold = 1
