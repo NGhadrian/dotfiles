@@ -30,7 +30,7 @@ if status is-interactive
         alias gr 'grep -iE'
 
         # Redshift
-        alias r 'rs redshift-gtk -r'
+        alias r 'rs redshift -r'
         alias rr 'pkill redshift'
 
         # Tmux
@@ -220,7 +220,7 @@ if status is-interactive
         bind --mode insert \er 'ranger; commandline -f repaint'
         bind --mode insert \ee 'nvim .; commandline -f repaint'
         bind --mode insert \ew 'rs brave; commandline -f repaint'
-        bind --mode insert \et 'tmux new-session -A -s "MAINFRAME"; commandline -f repaint'
+        bind --mode insert \et 'tmux new-session -A -s "MAINFRAME"; echo; commandline -f repaint'
         bind --mode insert \ek 'kl; commandline -f repaint'
         bind --mode insert \eh 'hi; commandline -f repaint'
         bind --mode insert \ed 'za; commandline -f repaint'
