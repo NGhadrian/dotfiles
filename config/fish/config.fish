@@ -33,6 +33,9 @@ if status is-interactive
         alias r 'rs redshift -r'
         alias rr 'pkill redshift'
 
+        # Czkawka
+        alias cz 'rs czkawka-gui .'
+
         # Tmux
         alias ta 'tmux attach'
 
@@ -68,8 +71,8 @@ if status is-interactive
         alias sp 'sudo pacman'
 
         # Neovide
-        alias v 'neovide'
-        alias vv 'neovide -- +"Telescope oldfiles"'
+        alias v 'rs neovide'
+        alias vv 'neovide -- +"Telescope oldfiles" &>/dev/null &; disown'
         # Neovim
         alias n 'nvim'
         alias nn 'nvim +"Telescope oldfiles"'
