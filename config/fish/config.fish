@@ -29,6 +29,10 @@ if status is-interactive
         # Grep
         alias gr 'grep -iE'
 
+        # Redshift
+        alias r 'rs redshift-gtk -r'
+        alias rr 'pkill redshift'
+
         # Tmux
         alias ta 'tmux attach'
 
@@ -55,7 +59,6 @@ if status is-interactive
         alias l 'exa -l'
         alias la 'exa -la'
         alias lr 'exa -lR'
-        alias r 'ranger'
         alias cat 'bat'
         alias j 'jobs'
         alias jj 'kill (jobs -p)'
@@ -221,7 +224,6 @@ if status is-interactive
         bind --mode insert \ek 'kl; commandline -f repaint'
         bind --mode insert \eh 'hi; commandline -f repaint'
         bind --mode insert \ed 'za; commandline -f repaint'
-        bind --mode insert \ey 'yazi; commandline -f repaint'
         bind --mode insert \ej 'jobs; echo; commandline -f repaint'
         bind --mode insert \ez 'zi; echo; commandline -f repaint'
         bind --mode insert \el 'echo; l; echo; commandline -f repaint'
