@@ -48,8 +48,8 @@ if status is-interactive
         alias waylandplasma '/usr/lib/plasma-dbus-run-session-if-needed /usr/bin/startplasma-wayland'
 
         # USB mount
-        alias mu 'udisksctl unmount --block-device /dev/sda1'
-        alias uu 'udisksctl mount --block-device /dev/sda1'
+        alias mu 'udisksctl mount --block-device /dev/sda1'
+        alias uu 'udisksctl unmount --block-device /dev/sda1'
 
         # HDMI monitor
         # alias start-HDMI 'xrandr --output HDMI-1-0 --mode 1366x768 --auto --right-of eDP-1 && sleep 2 && leftwm command SoftReload'
