@@ -30,8 +30,8 @@ if status is-interactive
         alias gr 'grep -iE'
 
         # Redshift
-        alias r 'rs redshift -r'
-        alias rr 'pkill redshift'
+        # alias r 'rs redshift -r'
+        # alias rr 'pkill redshift'
 
         # Czkawka
         alias cz 'rs czkawka-gui .'
@@ -106,7 +106,7 @@ if status is-interactive
                 if test -z $argv
                         brightnessctl info | grep "Current brightness" | cut -d' ' -f 4
                 else
-                        brightnessctl set $argv% | grep "Current brightness" | cut -d' ' -f 4
+                        brightnessctl set $argv% > /dev/null
                 end
         end
 
