@@ -106,7 +106,7 @@ if status is-interactive
                 if test -z $argv
                         brightnessctl info | grep "Current brightness" | cut -d' ' -f 4
                 else
-                        brightnessctl set $argv%
+                        brightnessctl set $argv% | grep "Current brightness" | cut -d' ' -f 4
                 end
         end
 
