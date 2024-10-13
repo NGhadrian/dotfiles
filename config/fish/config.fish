@@ -36,9 +36,6 @@ if status is-interactive
         # Czkawka
         alias cz 'rs czkawka-gui .'
 
-        # Tmux
-        alias ta 'tmux attach'
-
         # X11
         alias noblackscreen 'xset s off; xset -dpms'
         alias screenoff 'sleep 2; xset dpms force off'
@@ -205,16 +202,17 @@ if status is-interactive
                 end
         end
 
-        # Nvidia proprietary drivers
-        # function shutdown --description "Manually unload the nvidia proprietary drivers and shutdown"
-        #         sudo modprobe -r nvidia_uvm nvidia_drm nvidia_modeset nvidia && sleep 2 && sudo systemctl poweroff
-        # end
-        #
-        # function restart --description "Manually unload the nvidia proprietary drivers and reboot"
-        #         sudo modprobe -r nvidia_uvm nvidia_drm nvidia_modeset nvidia && sleep 2 && sudo systemctl reboot
-        # end
+        # Tmux
+        function tx --description "Reatach to a session or create a new one"
+                set result ( tmux list-sessions )
+                if test $status -eq 0
+                        tmux attach -d -t ( echo $result | fzf --reverse --no-mouse | cut -d' ' -f1 )
+                else
+                        tmux new-session
+                end
+        end
 
-        # ========================================================================================
+        # =====================================================================
 
         # KEYBINDINGS
 
@@ -223,7 +221,7 @@ if status is-interactive
         bind --mode insert \er 'ranger; commandline -f repaint'
         bind --mode insert \ee 'nvim .; commandline -f repaint'
         bind --mode insert \ew 'rs brave; commandline -f repaint'
-        bind --mode insert \et 'tmux new-session -A -s "MAINFRAME"; echo; commandline -f repaint'
+        bind --mode insert \et 'tx; echo; commandline -f repaint'
         bind --mode insert \ek 'kl; commandline -f repaint'
         bind --mode insert \eh 'hi; commandline -f repaint'
         bind --mode insert \ed 'za; commandline -f repaint'
@@ -235,7 +233,7 @@ if status is-interactive
 
         bind --mode insert \cf accept-autosuggestion
 
-        # ========================================================================================
+        # =====================================================================
 
         # Update PATH
         fish_add_path ~/.cargo/bin ~/.ghcup/bin /var/lib/flatpak/exports/bin ~/.config/emacs/bin
