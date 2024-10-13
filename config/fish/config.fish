@@ -91,14 +91,14 @@ if status is-interactive
                 if test -z $argv
                         set -f led (brightnessctl --device="platform::kbd_backlight" get)
                         if test $led = "1"
-                                brightnessctl --device="platform::kbd_backlight" set 0
+                                brightnessctl --device="platform::kbd_backlight" set 0 > /dev/null
                         else
-                                brightnessctl --device="platform::kbd_backlight" set 1
+                                brightnessctl --device="platform::kbd_backlight" set 1 > /dev/null
                         end
                 else if test $argv = "1"
-                        brightnessctl --device="platform::kbd_backlight" set 1
+                        brightnessctl --device="platform::kbd_backlight" set 1 > /dev/null
                 else if test $argv = "0"
-                        brightnessctl --device="platform::kbd_backlight" set 0
+                        brightnessctl --device="platform::kbd_backlight" set 0 > /dev/null
                 end
         end
 
