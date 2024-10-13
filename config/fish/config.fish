@@ -212,6 +212,15 @@ if status is-interactive
                 end
         end
 
+        function workspace --description "Create a tmux session for git projects"
+                set SELECTED_PROJECT (find ~/Documents/workspace/ -name .git -type d | sed 's/\/.git//g' | fzf --no-sort --exact --no-mouse --reverse)
+                set NEW_SESSION (echo $SELECTED_PROJECT | sed 's/.*\///g')
+
+                cd $SELECTED_PROJECT
+                tmux new-session -A -s $NEW_SESSION
+                exit
+        end
+
         # =====================================================================
 
         # KEYBINDINGS
