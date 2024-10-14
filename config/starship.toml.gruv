@@ -112,3 +112,4 @@ disabled = false
 [character]
 success_symbol = "[ λ](bold #83af83)"
 error_symbol = "[ ](bold #aeae1e)"
+vimcmd_symbol = "[ ❮](bold #83af83)"
