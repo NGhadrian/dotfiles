@@ -29,15 +29,11 @@ if status is-interactive
         # Grep
         alias gr 'grep -iE'
 
-        # Redshift
-        # alias r 'rs redshift -r'
-        # alias rr 'pkill redshift'
-
         # Czkawka
         alias cz 'rs czkawka-gui .'
 
         # X11
-        alias noblackscreen 'xset s off; xset -dpms'
+        alias noblackscreen 'xset s off -dpms'
         alias screenoff 'sleep 2; xset dpms force off'
         alias xserver 'startx ~/.xinitrc'
 
@@ -238,6 +234,7 @@ if status is-interactive
         bind --mode insert \ej 'jobs; echo; commandline -f repaint'
         bind --mode insert \ez 'zi; echo; commandline -f repaint'
         bind --mode insert \el 'echo; l; echo; commandline -f repaint'
+        bind --mode insert \ey 'workspace; echo; commandline -f repaint'
         bind --mode insert --sets-mode default kj 'commandline -f repaint'
         bind --mode insert --sets-mode default kk 'commandline -f repaint'
 

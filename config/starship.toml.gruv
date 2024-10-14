@@ -111,4 +111,4 @@ disabled = false
 
 [character]
 success_symbol = "[ λ](bold #83af83)"
-error_symbol = "[ ](bold #aeae1e)"
+error_symbol = "[ ](bold #aeae1e)"
