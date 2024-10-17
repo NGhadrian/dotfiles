@@ -200,9 +200,9 @@ if status is-interactive
 
         # Tmux
         function tx --description "Reatach to a session or create a new one"
-                set result ( tmux list-sessions )
+                tmux list-sessions > /dev/null
                 if test $status -eq 0
-                        tmux attach -d -t ( echo $result | fzf --reverse --no-mouse | cut -d' ' -f1 )
+                        tmux attach -d -t ( tmux list-sessions | fzf --reverse --no-mouse | cut -d' ' -f1 )
                 else
                         tmux new-session
                 end
