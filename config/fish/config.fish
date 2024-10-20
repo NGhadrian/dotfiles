@@ -34,7 +34,7 @@ if status is-interactive
 
         # X11
         alias noblackscreen 'xset s off -dpms'
-        alias screenoff 'sleep 2; xset dpms force off'
+        alias screenoff 'sleep 1; xset dpms force off'
         alias xserver 'startx ~/.xinitrc'
 
         # Wayland
