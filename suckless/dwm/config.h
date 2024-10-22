@@ -16,8 +16,8 @@ static const char col_gray4[]       = "#eeeeee";
 static const char col_cyan[]        = "#3a3a3a";
 static const char *colors[][3]      = {
         /*               fg         bg         border   */
-        [SchemeNorm] = { col_gray3, col_gray1, col_gray2 },
-        [SchemeSel]  = { col_gray4, col_cyan,  col_cyan  },
+        [SchemeNorm] = { col_gray3, col_gray1, col_gray1 },
+        [SchemeSel]  = { col_gray4, col_cyan,  col_gray2 },
 };
 
 /* tagging */
@@ -76,7 +76,7 @@ static const char *killbackground[] = { "background", "kill", NULL };
 
 static const Key keys[] = {
         /* modifier                     key        function        argument */
-        { MODKEY,                       XK_p,      spawn,          {.v = dmenucmd } },
+        { MODKEY,                       XK_r,      spawn,          {.v = dmenucmd } },
         { MODKEY,                       XK_Return, spawn,          {.v = termcmd } },
         // { MODKEY,                       XK_b,      togglebar,      {0} },
         { MODKEY,                       XK_b,      spawn,          {.v = openbackground } },
