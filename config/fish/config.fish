@@ -32,6 +32,10 @@ if status is-interactive
         # Czkawka
         alias cz 'rs czkawka-gui .'
 
+        # Redshift
+        alias reds 'redshift -rPO'
+        alias redx 'redshift -x'
+
         # X11
         alias noblackscreen 'xset s off -dpms'
         alias screenoff 'sleep 1; xset dpms force off'

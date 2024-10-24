@@ -146,7 +146,7 @@ mods = "Shift"
 [scrolling]
 history = 5000
 
-[shell]
+[terminal.shell]
 program = "/usr/bin/fish"
 
 [window]
