@@ -36,7 +36,7 @@ fi
 # USER
 
 usage(){
-        echo "Options: i3, i3wm, left, leftwm, kde, plasma"
+        echo "Options: i3, i3wm, dwm, left, leftwm, kde, plasma"
         return
 }
 
@@ -45,6 +45,17 @@ session=${1:-i3wm}
 case $session in
         i3 | i3wm)
                 exec i3
+                ;;
+        dwm)
+                # unclutter --fork &>/dev/null &
+
+                while true; do
+                        xsetroot -name " $(wpctl get-volume @DEFAULT_AUDIO_SINK@ | awk '{ gsub("^0|[.]", "", $2); print $0"%" }') | Bri: $(brightnessctl info | grep "Current brightness" | awk '{ gsub(/[()]/, "", $4); print $4 }') | Disk: $(df -h | grep '/dev/nvme0n1p2' | awk '{print $4}') | Cpu: $(uptime | awk '{ gsub(/,$/, "", $10); print $10}') | Mem: $(free -m | grep '^Mem' | awk '{print $3" Mb"}') | Bat: $(cat /sys/class/power_supply/BAT0/capacity)% | $( date +"%F %R" )"
+
+                        sleep 10s
+                done &>/dev/null &
+
+                exec dwm
                 ;;
         left | leftwm)
                 exec leftwm
