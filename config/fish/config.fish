@@ -174,7 +174,7 @@ if status is-interactive
         end
 
         function hi --description "Search history file for a command"
-                history | fzf --no-sort --exact --no-mouse --tmux 80%,60% --reverse | read -l result
+                history | fzf --no-sort --exact --no-mouse --tmux 80%,60% --height=50% --reverse | read -l result
 
                 if test $result
                         commandline -rb $result

@@ -113,3 +113,6 @@ disabled = false
 success_symbol = "[ λ](bold #83af83)"
 error_symbol = "[ ](bold #aeae1e)"
 vimcmd_symbol = "[ ❮](bold #83af83)"
+vimcmd_replace_one_symbol = "[ ❮](bold purple)"
+vimcmd_replace_symbol = "[ ❮](bold purple)"
+vimcmd_visual_symbol = "[ ❮](bold yellow)"
