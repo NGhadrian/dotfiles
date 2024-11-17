@@ -114,7 +114,7 @@ if status is-interactive
                 else if test $argv = "d"
                         bluetoothctl disconnect
                 else if test $argv = "c"
-                        bluetoothctl connect 00:18:09:FE:CC:7F
+                        bluetoothctl connect 00:18:09:FE:CC:7F || bluetoothctl connect 3E:1A:D0:81:A0:79
                 else if test $argv = "s"
                         bluetoothctl show
                 else if test $argv = "1"
