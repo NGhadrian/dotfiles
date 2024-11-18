@@ -13,11 +13,13 @@ static const char col_gray1[]       = "#222222";
 static const char col_gray2[]       = "#444444";
 static const char col_gray3[]       = "#bbbbbb";
 static const char col_gray4[]       = "#eeeeee";
+static const char col_gray5[]       = "#f2f2f2";
+static const char col_gray6[]       = "#ffffff";
 static const char col_cyan[]        = "#3a3a3a";
 static const char *colors[][3]      = {
         /*               fg         bg         border   */
-        [SchemeNorm] = { col_gray3, col_gray1, col_gray1 },
-        [SchemeSel]  = { col_gray4, col_cyan,  col_gray2 },
+        [SchemeNorm] = { col_gray4, col_gray1, col_gray1 },
+        [SchemeSel]  = { col_gray6, col_gray2, col_gray2 },
 };
 
 /* tagging */
@@ -34,7 +36,7 @@ static const Rule rules[] = {
 };
 
 /* layout(s) */
-static const float mfact     = 0.60; /* factor of master area size [0.05..0.95] */
+static const float mfact     = 0.65; /* factor of master area size [0.05..0.95] */
 static const int nmaster     = 1;    /* number of clients in master area */
 static const int resizehints = 1;    /* 1 means respect size hints in tiled resizals */
 static const int lockfullscreen = 1; /* 1 will force focus on the fullscreen window */
