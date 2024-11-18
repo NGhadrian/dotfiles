@@ -124,7 +124,7 @@ if status is-interactive
                                 bluetoothctl power on
                         end
                 else if test $argv = "0"
-                        bluetoothctl power off
+                        bluetoothctl disconnect; bluetoothctl power off
                 end
         end
 
