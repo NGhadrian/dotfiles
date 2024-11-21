@@ -113,6 +113,8 @@ if status is-interactive
                         bluetoothctl show
                 else if test $argv = "d"
                         bluetoothctl disconnect
+                else if test $argv = "r"
+                        bluetoothctl disconnect; sleep 1; bluetoothctl connect 00:18:09:FE:CC:7F || bluetoothctl connect 3E:1A:D0:81:A0:79
                 else if test $argv = "c"
                         bluetoothctl connect 00:18:09:FE:CC:7F || bluetoothctl connect 3E:1A:D0:81:A0:79
                 else if test $argv = "s"
@@ -226,15 +228,15 @@ if status is-interactive
 
         # KEYBINDINGS
 
-        bind --mode insert \ep 'pulsemixer; commandline -f repaint'
-        bind --mode insert \em 'cmus; commandline -f repaint'
-        bind --mode insert \er 'ranger; commandline -f repaint'
-        bind --mode insert \ee 'nvim .; commandline -f repaint'
-        bind --mode insert \ew 'rs brave; commandline -f repaint'
+        bind --mode insert \ep 'pulsemixer; echo; commandline -f repaint'
+        bind --mode insert \em 'cmus; echo; commandline -f repaint'
+        bind --mode insert \er 'ranger; echo; commandline -f repaint'
+        bind --mode insert \ee 'nvim .; echo; commandline -f repaint'
+        bind --mode insert \ew 'rs brave; echo; commandline -f repaint'
         bind --mode insert \et 'tx; echo; commandline -f repaint'
-        bind --mode insert \ek 'kl; commandline -f repaint'
-        bind --mode insert \eh 'hi; commandline -f repaint'
-        bind --mode insert \ed 'za; commandline -f repaint'
+        bind --mode insert \ek 'kl; echo; commandline -f repaint'
+        bind --mode insert \eh 'hi; echo; commandline -f repaint'
+        bind --mode insert \ed 'za; echo; commandline -f repaint'
         bind --mode insert \ej 'jobs; echo; commandline -f repaint'
         bind --mode insert \ez 'zi; echo; commandline -f repaint'
         bind --mode insert \el 'echo; l; echo; commandline -f repaint'
