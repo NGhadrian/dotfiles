@@ -33,7 +33,7 @@ unfocused_hollow = false
 TERM = "xterm-256color"
 
 [font]
-size = 8.0
+size = 10.0
 
 [font.bold]
 # family = "ComicShannsMono Nerd Font Mono"
@@ -151,7 +151,7 @@ program = "/usr/bin/fish"
 
 [window]
 dynamic_padding = false
-opacity = 0.5
+opacity = 0.4
 title = "Alacritty"
 
 [window.class]

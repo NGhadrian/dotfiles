@@ -53,8 +53,9 @@ if status is-interactive
         # alias stop-HDMI 'xrandr --output HDMI-1-0 --off && sleep 2 && leftwm command SoftReload'
 
         # Terminal
-        alias .. 'cd ..'
-        alias ... 'cd ../..'
+        alias .. 'z ..'
+        alias ... 'z ../..'
+        alias cd 'z'
         alias ls 'exa'
         alias l 'exa -l'
         alias la 'exa -la'
@@ -198,7 +199,7 @@ if status is-interactive
 
         # Zathura
         function za --description "Open documents with zathura and fzf"
-                set result ( find ~/Documents/Library/ -type f | fzf --tmux 80%,60% --reverse --no-mouse )
+                set result ( find ~/Documents/Library/ -type f | fzf --tmux 80%,60% --reverse --no-mouse --height=50% )
                 if test $status -eq 0
                         zathura $result &>/dev/null &; disown
                 end
