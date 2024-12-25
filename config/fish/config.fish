@@ -111,7 +111,7 @@ if status is-interactive
         # Bluetoothctl
         function bl --description "Bluetooth control"
                 if test -z $argv
-                        bluetoothctl show
+                        bluetoothctl show | gr --color=never "Powered"
                 else if test $argv = "d"
                         bluetoothctl disconnect
                 else if test $argv = "r"
