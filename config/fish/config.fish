@@ -184,7 +184,7 @@ if status is-interactive
                 end
         end
 
-        function ra --description "Ranger change dir"
+        function r --description "Ranger change dir"
                 set tempfile '/tmp/chosendir'
                 ranger --choosedir=$tempfile (pwd)
 
@@ -241,6 +241,7 @@ if status is-interactive
         bind --mode insert \ep 'pulsemixer; echo; commandline -f repaint'
         bind --mode insert \em 'cmus; echo; commandline -f repaint'
         bind --mode insert \er 'ranger; echo; commandline -f repaint'
+        bind --mode insert \ey 'yazi; echo; commandline -f repaint'
         bind --mode insert \ee 'nvim .; echo; commandline -f repaint'
         bind --mode insert \ew 'rs flatpak run com.brave.Browser; echo; commandline -f repaint'
         bind --mode insert \ei 'rs flatpak run com.brave.Browser --incognito; echo; commandline -f repaint'
@@ -251,7 +252,7 @@ if status is-interactive
         bind --mode insert \ej 'jobs; echo; commandline -f repaint'
         bind --mode insert \ez 'zi; echo; commandline -f repaint'
         bind --mode insert \el 'echo; l; echo; commandline -f repaint'
-        bind --mode insert \ey 'workspace; echo; commandline -f repaint'
+        bind --mode insert \eu 'workspace; echo; commandline -f repaint'
         bind --mode insert --sets-mode default kj 'commandline -f repaint'
         bind --mode insert --sets-mode default kk 'commandline -f repaint'
 
