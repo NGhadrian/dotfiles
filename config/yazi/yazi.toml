@@ -22,7 +22,7 @@ tab_size        = 2
 max_width       = 900
 max_height      = 900
 cache_dir       = "~/Trash/.previews/"
-image_delay     = 30
+image_delay     = 10
 image_filter    = "triangle"
 image_quality   = 50
 sixel_fraction  = 15
@@ -40,16 +40,16 @@ fe = [
 	{ run = 'fe', desc = "fe", for = "linux" },
 ]
 open = [
-	{ run = 'xdg-open "$@"',                desc = "Open", for = "linux" },
+	{ run = 'xdg-open "$@"', desc = "Open", for = "linux" },
 ]
 reveal = [
-	{ run = 'xdg-open "$(dirname "$0")"',            desc = "Reveal", for = "linux" },
+	{ run = 'xdg-open "$(dirname "$0")"', desc = "Reveal", for = "linux" },
 ]
 # extract = [
 # 	{ run = 'unar "$1"', desc = "Extract here", for = "unix" },
 # ]
 play = [
-	{ run = 'mpv --terminal=no --force-window "$@"', orphan = true, for = "unix" },
+	{ run = 'mpv --terminal=no --force-window "$@" &>/dev/null &', orphan = true, for = "unix" },
 ]
 pdf = [
 	{ run = 'zathura "$@"', desc = "Pdf and epub viewer", for = "unix" },
