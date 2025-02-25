@@ -67,6 +67,8 @@ if status is-interactive
         # Sudo
         alias sc 'sudo systemctl'
         alias sp 'sudo pacman'
+        alias pcoff 'sudo systemctl poweroff'
+        alias pcre 'sudo systemctl reboot'
 
         # Neovide
         alias v 'rs neovide'
