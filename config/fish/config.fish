@@ -63,6 +63,7 @@ if status is-interactive
         alias cat 'bat'
         alias j 'jobs'
         alias jj 'kill (jobs -p)'
+        alias ti 'date +"%R"'
 
         # Sudo
         alias sc 'sudo systemctl'
