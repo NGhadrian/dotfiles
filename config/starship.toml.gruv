@@ -6,7 +6,6 @@
 # [│](bold green)$directory$rust$package
 # [└─>](bold green) '''
 format = """
-[ ░▒▓](#3a3a3a)\
 $username\
 [ ](fg:#3a3a3a bg:#282828)\
 $directory\
