@@ -242,6 +242,7 @@ if status is-interactive
                 cd $SELECTED_PROJECT
                 tmux new-session -A -s $NEW_SESSION
                 cd $LAST_DIR
+                echo -e -n "\x1b[\x34 q" # changes to steady underline
         end
 
         function y
