@@ -247,6 +247,7 @@ if status is-interactive
         function y
                 set tmp (mktemp -t "yazi-cwd.XXXXXX")
                 yazi $argv --cwd-file="$tmp"
+                echo -e -n "\x1b[\x34 q" # changes to steady underline
                 if set cwd (command cat -- "$tmp"); and [ -n "$cwd" ]; and [ "$cwd" != "$PWD" ]
                         builtin cd -- "$cwd"
                 end
@@ -260,7 +261,7 @@ if status is-interactive
         bind --mode insert \ep 'pulsemixer; echo; commandline -f repaint'
         bind --mode insert \em 'cmus; echo; commandline -f repaint'
         bind --mode insert \er 'ranger; echo; commandline -f repaint'
-        bind --mode insert \ey 'yazi; echo; commandline -f repaint'
+        bind --mode insert \ey 'y; echo; commandline -f repaint'
         bind --mode insert \ee 'nvim .; echo; commandline -f repaint'
         bind --mode insert \ew 'rs flatpak run com.brave.Browser; echo; commandline -f repaint'
         bind --mode insert \ei 'rs flatpak run com.brave.Browser --incognito; echo; commandline -f repaint'
