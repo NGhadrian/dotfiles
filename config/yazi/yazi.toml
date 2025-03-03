@@ -52,7 +52,7 @@ play = [
 	{ run = 'mpv --terminal=no --force-window "$@" &>/dev/null &', orphan = true, for = "unix" },
 ]
 pdf = [
-	{ run = 'zathura "$@"', desc = "Pdf and epub viewer", for = "unix" },
+	{ run = 'zathura -- "$@" &>/dev/null &', desc = "Pdf and epub viewer", for = "unix" },
 ]
 
 [open]
