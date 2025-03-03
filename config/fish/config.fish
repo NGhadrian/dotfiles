@@ -274,6 +274,8 @@ if status is-interactive
         bind --mode insert \ez 'zi; echo; commandline -f repaint'
         bind --mode insert \el 'echo; l; echo; commandline -f repaint'
         bind --mode insert \eu 'workspace; echo; commandline -f repaint'
+        bind --mode insert \ex 'exit'
+        bind --mode insert \ec 'exit'
         bind --mode insert --sets-mode default kj 'commandline -f repaint'
         bind --mode insert --sets-mode default kk 'commandline -f repaint'
 
