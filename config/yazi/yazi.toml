@@ -35,9 +35,8 @@ edit = [
 ]
 image = [
 	{ run = 'feh --geometry 1920x1080 --scale-down --auto-zoom --image-bg black --cache-size 2048 --no-menus --on-last-slide hold --action1 "t %F" --action2 "savefeh %F" --action3 "t restore %F" -- "$@"', desc = "Image viewer", for = "linux" },
-]
-fe = [
-	{ run = 'fe', desc = "fe", for = "linux" },
+        { run = 'fe', desc = "fe", for = "linux" },
+        { run = 'mpv --force-window --terminal=no --loop-file=inf -- "$@" &>/dev/null &' },
 ]
 open = [
 	{ run = 'xdg-open "$@"', desc = "Open", for = "linux" },
@@ -65,9 +64,9 @@ rules = [
 	# Text
 	{ mime = "text/*", use = [ "edit", "reveal" ] },
 	# Image
-	{ mime = "image/*", use = [ "image", "fe" ] },
+	{ mime = "image/*", use = [ "image" ] },
 	# Media
-	{ mime = "{audio,video}/*", use = [ "play", "reveal" ] },
+	{ mime = "{audio,video}/*", use = [ "play" ] },
 	# JSON
 	{ mime = "application/{json,x-ndjson}", use = [ "edit", "reveal" ] },
 	{ mime = "*/javascript", use = [ "edit", "reveal" ] },
