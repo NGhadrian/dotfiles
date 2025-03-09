@@ -53,6 +53,8 @@ case $session in
                         sleep 10s
                 done &>/dev/null &
 
+                ~/.fehbg
+
                 exec dwm
                 ;;
         left | leftwm)

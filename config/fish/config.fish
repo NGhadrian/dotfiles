@@ -217,12 +217,12 @@ if status is-interactive
         end
 
         # Zathura
-        function za --description "Open documents with zathura and fzf"
-                set result ( find ~/Documents/Library/ -type f | fzf --tmux 80%,60% --reverse --no-mouse --height=50% )
-                if test $status -eq 0
-                        zathura $result &>/dev/null &; disown
-                end
-        end
+        # function za --description "Open documents with zathura and fzf"
+        #         set result ( find ~/Documents/Library/ -type f | fzf --tmux 80%,60% --reverse --no-mouse --height=50% )
+        #         if test $status -eq 0
+        #                 zathura $result &>/dev/null &; disown
+        #         end
+        # end
 
         # Tmux
         function tx --description "Reatach to a session or create a new one"
