@@ -269,7 +269,7 @@ if status is-interactive
         bind --mode insert \et 'tx; echo; commandline -f repaint'
         bind --mode insert \ek 'kl; echo; commandline -f repaint'
         bind --mode insert \eh 'hi; echo; commandline -f repaint'
-        bind --mode insert \ed 'za; echo; commandline -f repaint'
+        # bind --mode insert \ed 'za; echo; commandline -f repaint'
         bind --mode insert \ej 'jobs; echo; commandline -f repaint'
         bind --mode insert \ez 'zi; echo; commandline -f repaint'
         bind --mode insert \el 'echo; l; echo; commandline -f repaint'
