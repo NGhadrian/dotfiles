@@ -8,7 +8,7 @@ static const unsigned int snap      = 32;       /* snap pixel */
 static const int showbar            = 1;        /* 0 means no bar */
 static const int topbar             = 1;        /* 0 means bottom bar */
 static const char *fonts[]          = { "Monaspace Radon Light:pixelsize=16:antialias=true:autohint=true", "monospace:size=10" };
-static const char dmenufont[]       = "monospace:size=10";
+static const char dmenufont[]       = "Monaspace Radon Light:pixelsize=16:antialias=true:autohint=true";
 static const char col_gray1[]       = "#222222";
 static const char col_gray2[]       = "#444444";
 static const char col_gray3[]       = "#bbbbbb";
@@ -42,7 +42,6 @@ static const int resizehints = 1;    /* 1 means respect size hints in tiled resi
 static const int lockfullscreen = 1; /* 1 will force focus on the fullscreen window */
 
 static const Layout layouts[] = {
-        /* symbol     arrange function */
         { "[M]",      monocle },
         { "[]=",      tile },    /* first entry is default */
         { "><>",      NULL },    /* no layout function means floating behavior */
@@ -73,16 +72,11 @@ static const char *mute_mic[] = { "wpctl", "set-mute", "@DEFAULT_AUDIO_SOURCE@",
 static const char *brighter[] = { "brightnessctl", "set", "10%+", NULL };
 static const char *dimmer[]   = { "brightnessctl", "set", "10%-", NULL };
 
-static const char *openwallpaper[] = { "wallpaper", "--open", NULL };
-static const char *nextwallpaper[] = { "wallpaper", "--next", NULL };
-
 static const Key keys[] = {
         /* modifier                     key        function        argument */
         { MODKEY,                       XK_r,      spawn,          {.v = dmenucmd } },
         { MODKEY,                       XK_Return, spawn,          {.v = termcmd } },
         // { MODKEY,                       XK_b,      togglebar,      {0} },
-        { MODKEY,                       XK_b,      spawn,          {.v = openwallpaper } },
-        { MODKEY,                       XK_n,      spawn,          {.v = nextwallpaper } },
         { MODKEY,                       XK_j,      focusstack,     {.i = +1 } },
         { MODKEY,                       XK_k,      focusstack,     {.i = -1 } },
         { MODKEY,                       XK_i,      incnmaster,     {.i = +1 } },
