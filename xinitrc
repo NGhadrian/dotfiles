@@ -47,15 +47,15 @@ case $session in
                 exec i3
                 ;;
         dwm)
-                bluetoothctl power off
+                bluetoothctl power off &>/dev/null &
 
                 while true; do
                         xsetroot -name " $(wpctl get-volume @DEFAULT_AUDIO_SINK@ | awk '{ gsub("^0|[.]", "", $2); print $0"%" }') | Bri: $(brightnessctl info | grep "Current brightness" | awk '{ gsub(/[()]/, "", $4); print $4 }') | Disk: $(df -h | grep '/dev/nvme0n1p2' | awk '{print $4}') | Cpu: $(uptime | awk 'BEGIN { FS = ": " }; {gsub(/,/, "", $2); print $2}') | Mem: $(free -m | grep '^Mem' | awk '{print $3" Mb"}') | Bat: $(cat /sys/class/power_supply/BAT0/capacity)% | $( date +"%F %R" )"
 
-                        sleep 10s
+                        sleep 20s
                 done &>/dev/null &
 
-                ~/.fehbg
+                ~/.fehbg &>/dev/null &
 
                 exec dwm
                 ;;

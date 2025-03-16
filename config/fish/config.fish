@@ -46,7 +46,7 @@ if status is-interactive
         alias gr 'grep -iE'
 
         # Czkawka
-        alias cz 'rs czkawka-gui .'
+        # alias cz 'rs czkawka-gui .'
 
         # Redshift
         alias reds 'redshift -rPO'
@@ -58,7 +58,7 @@ if status is-interactive
         alias xserver 'startx ~/.xinitrc'
 
         # Wayland
-        alias waylandplasma '/usr/lib/plasma-dbus-run-session-if-needed /usr/bin/startplasma-wayland'
+        # alias waylandplasma '/usr/lib/plasma-dbus-run-session-if-needed /usr/bin/startplasma-wayland'
 
         # USB mount
         alias mu 'udisksctl mount --block-device /dev/sda1'
@@ -88,14 +88,14 @@ if status is-interactive
         alias scre 'sudo systemctl reboot'
 
         # Neovide
-        alias v 'rs neovide'
-        alias vv 'neovide -- +"Telescope oldfiles" &>/dev/null &; disown'
+        # alias v 'rs neovide'
+        # alias vv 'neovide -- +"Telescope oldfiles" &>/dev/null &; disown'
         # Neovim
         alias n 'nvim'
         alias nn 'nvim +"Telescope oldfiles"'
 
         # Animated background
-        alias animvid-gpu 'xwinwrap -g 1920x1080 -ov -ni -s -nf -un -fs -b -- mpv --hwdec=vdpau --vo=gpu --gpu-context=x11 -wid WID --loop --no-border --no-config --no-window-dragging --no-input-default-bindings --no-osd-bar --no-sub --no-audio'
+        # alias animvid-gpu 'xwinwrap -g 1920x1080 -ov -ni -s -nf -un -fs -b -- mpv --hwdec=vdpau --vo=gpu --gpu-context=x11 -wid WID --loop --no-border --no-config --no-window-dragging --no-input-default-bindings --no-osd-bar --no-sub --no-audio'
 
         # Trash
         alias tl 't list'
