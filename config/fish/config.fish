@@ -83,7 +83,6 @@ if status is-interactive
 
         # Sudo
         alias sc 'sudo systemctl'
-        alias sp 'sudo pacman'
         alias scpo 'sudo systemctl poweroff'
         alias scre 'sudo systemctl reboot'
 
@@ -284,7 +283,7 @@ if status is-interactive
         # =====================================================================
 
         # Update PATH
-        fish_add_path ~/.cargo/bin ~/.ghcup/bin /var/lib/flatpak/exports/bin ~/.config/emacs/bin
+        # fish_add_path ~/.cargo/bin ~/.ghcup/bin /var/lib/flatpak/exports/bin ~/.config/emacs/bin
 
         # Init zoxide (cd)
         zoxide init fish | source
