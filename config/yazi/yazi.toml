@@ -59,10 +59,11 @@ rules = [
 	# PDF, epub
 	{ name = "*.pdf", use = [ "pdf", "open" ] },
 	{ name = "*.epub", use = [ "pdf", "open" ] },
+	# Text
+	{ name = "*.md", use = [ "edit" ] },
+	{ mime = "text/*", use = [ "edit" ] },
 	# Folder
 	{ name = "*/", use = [ "edit", "open", "reveal" ] },
-	# Text
-	{ mime = "text/*", use = [ "edit", "reveal" ] },
 	# Image
 	{ mime = "image/*", use = [ "image" ] },
 	# Media
