@@ -1,8 +1,6 @@
 if status is-interactive
-        # Commands to run in interactive sessions can go here
-        # set fish_greeting
-        set fish_greeting
 
+        set fish_greeting
         set -gx EDITOR nvim
 
         # Emulates vim's cursor shape behavior
@@ -45,9 +43,6 @@ if status is-interactive
         # Grep
         alias gr 'grep -iE'
 
-        # Czkawka
-        # alias cz 'rs czkawka-gui .'
-
         # Redshift
         alias reds 'redshift -rPO'
         alias redx 'redshift -x'
@@ -57,16 +52,9 @@ if status is-interactive
         alias screenoff 'sleep 1; xset dpms force off'
         alias xserver 'startx ~/.xinitrc'
 
-        # Wayland
-        # alias waylandplasma '/usr/lib/plasma-dbus-run-session-if-needed /usr/bin/startplasma-wayland'
-
         # USB mount
         alias mu 'udisksctl mount --block-device /dev/sda1'
         alias uu 'udisksctl unmount --block-device /dev/sda1'
-
-        # HDMI monitor
-        # alias start-HDMI 'xrandr --output HDMI-1-0 --mode 1366x768 --auto --right-of eDP-1 && sleep 2 && leftwm command SoftReload'
-        # alias stop-HDMI 'xrandr --output HDMI-1-0 --off && sleep 2 && leftwm command SoftReload'
 
         # Terminal
         alias .. 'z ..'
@@ -202,27 +190,6 @@ if status is-interactive
                 end
         end
 
-        function r --description "Ranger change dir"
-                set tempfile '/tmp/chosendir'
-                ranger --choosedir=$tempfile (pwd)
-
-                if test -f $tempfile
-                        if [ (cat $tempfile) != (pwd) ]
-                                cd (cat $tempfile)
-                        end
-                end
-
-                rm -f $tempfile
-        end
-
-        # Zathura
-        # function za --description "Open documents with zathura and fzf"
-        #         set result ( find ~/Documents/Library/ -type f | fzf --tmux 80%,60% --reverse --no-mouse --height=50% )
-        #         if test $status -eq 0
-        #                 zathura $result &>/dev/null &; disown
-        #         end
-        # end
-
         # Tmux
         function tx --description "Reatach to a session or create a new one"
                 tmux list-sessions > /dev/null
@@ -244,7 +211,20 @@ if status is-interactive
                 cd $LAST_DIR
         end
 
-        function y
+        function r --description "Ranger change dir"
+                set tempfile '/tmp/chosendir'
+                ranger --choosedir=$tempfile (pwd)
+
+                if test -f $tempfile
+                        if [ (cat $tempfile) != (pwd) ]
+                                cd (cat $tempfile)
+                        end
+                end
+
+                rm -f $tempfile
+        end
+
+        function y --description "Yazi change dir"
                 set tmp (mktemp -t "yazi-cwd.XXXXXX")
                 yazi $argv --cwd-file="$tmp"
                 echo -e -n "\x1b[\x34 q" # changes to steady underline
@@ -268,7 +248,6 @@ if status is-interactive
         bind --mode insert \et 'tx; echo; commandline -f repaint'
         bind --mode insert \ek 'kl; echo; commandline -f repaint'
         bind --mode insert \eh 'hi; echo; commandline -f repaint'
-        # bind --mode insert \ed 'za; echo; commandline -f repaint'
         bind --mode insert \ej 'jobs; echo; commandline -f repaint'
         bind --mode insert \ez 'zi; echo; commandline -f repaint'
         bind --mode insert \el 'echo; l; echo; commandline -f repaint'
