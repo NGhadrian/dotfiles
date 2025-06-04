@@ -29,6 +29,9 @@ if status is-interactive
         # ALIASES
         # alias automatically appends $argv, so that all parameters used with the alias are passed to the actual command.
 
+        # Tmux
+        alias tm 'tmux'
+
         # Git
         alias gs 'git status'
         alias gcl 'git clone'
@@ -192,7 +195,7 @@ if status is-interactive
 
         # Tmux
         function tx --description "Reatach to a session or create a new one"
-                tmux list-sessions > /dev/null
+                tmux list-sessions &> /dev/null
                 if test $status -eq 0
                         tmux attach -d -t ( tmux list-sessions | fzf --reverse --no-mouse | cut -d' ' -f1 )
                 else
@@ -243,8 +246,6 @@ if status is-interactive
         bind --mode insert \er 'ranger; echo; commandline -f repaint'
         bind --mode insert \ey 'yazi; echo -e -n "\x1b[\x34 q"; commandline -f repaint'
         bind --mode insert \ee 'nvim .; echo; commandline -f repaint'
-        bind --mode insert \ew 'rs brave; echo; commandline -f repaint'
-        bind --mode insert \ei 'rs brave --incognito; echo; commandline -f repaint'
         bind --mode insert \et 'tx; echo; commandline -f repaint'
         bind --mode insert \ek 'kl; echo; commandline -f repaint'
         bind --mode insert \eh 'hi; echo; commandline -f repaint'
