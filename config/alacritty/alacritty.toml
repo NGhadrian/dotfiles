@@ -33,7 +33,7 @@ unfocused_hollow = false
 TERM = "xterm-256color"
 
 [font]
-size = 8.0
+size = 12.0
 
 [font.bold]
 # family = "ComicShannsMono Nerd Font Mono"
