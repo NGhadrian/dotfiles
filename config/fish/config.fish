@@ -8,7 +8,7 @@ if status is-interactive
         set fish_cursor_default block
         # set fish_cursor_default underscore
         # Set the insert mode cursor to a line
-        set fish_cursor_insert line
+        set fish_cursor_insert block
         # Set the replace mode cursors to an underscore
         # set fish_cursor_replace_one underscore
         set fish_cursor_replace underscore
