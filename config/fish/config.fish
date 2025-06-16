@@ -3,21 +3,10 @@ if status is-interactive
         set fish_greeting
         set -gx EDITOR nvim
 
-        # Emulates vim's cursor shape behavior
-        # Set the normal and visual mode cursors to a block
         set fish_cursor_default block
-        # set fish_cursor_default underscore
-        # Set the insert mode cursor to a line
         set fish_cursor_insert block
-        # Set the replace mode cursors to an underscore
-        # set fish_cursor_replace_one underscore
         set fish_cursor_replace underscore
-        # Set the external cursor to a line. The external cursor appears when a command is started.
-        # The cursor shape takes the value of fish_cursor_default when fish_cursor_external is not specified.
         set fish_cursor_external block
-        # The following variable can be used to configure cursor shape in
-        # visual mode, but due to fish_cursor_default, is redundant here
-        # set fish_cursor_visual block
 
         # Vi mode
         fish_vi_key_bindings
@@ -25,9 +14,6 @@ if status is-interactive
         # fish_default_key_bindings
 
         # ========================================================================================
-
-        # ALIASES
-        # alias automatically appends $argv, so that all parameters used with the alias are passed to the actual command.
 
         # Tmux
         alias tm 'tmux'
@@ -46,19 +32,6 @@ if status is-interactive
         # Grep
         alias gr 'grep -iE'
 
-        # Redshift
-        # alias reds 'redshift -rPO'
-        # alias redx 'redshift -x'
-
-        # X11
-        # alias noblackscreen 'xset s off -dpms'
-        # alias screenoff 'sleep 1; xset dpms force off'
-        # alias xserver 'startx ~/.xinitrc'
-
-        # USB mount
-        # alias mu 'udisksctl mount --block-device /dev/sda1'
-        # alias uu 'udisksctl unmount --block-device /dev/sda1'
-
         # Terminal
         alias .. 'z ..'
         alias ... 'z ../..'
@@ -74,77 +47,15 @@ if status is-interactive
 
         # Sudo
         alias sc 'sudo systemctl'
-        # alias scpo 'sudo systemctl poweroff'
-        # alias scre 'sudo systemctl reboot'
 
-        # Neovide
-        # alias v 'rs neovide'
-        # alias vv 'neovide -- +"Telescope oldfiles" &>/dev/null &; disown'
-        # Neovim
         alias n 'nvim'
         # alias nn 'nvim +"Telescope oldfiles"'
-
-        # Animated background
-        # alias animvid-gpu 'xwinwrap -g 1920x1080 -ov -ni -s -nf -un -fs -b -- mpv --hwdec=vdpau --vo=gpu --gpu-context=x11 -wid WID --loop --no-border --no-config --no-window-dragging --no-input-default-bindings --no-osd-bar --no-sub --no-audio'
 
         # Trash
         alias tl 't list'
         alias te 't empty'
         alias ts 't size'
         alias tre 't restore'
-
-        # Brightness
-        # function kl --description "Keyboard led control"
-        #         if test -z $argv
-        #                 set -f led (brightnessctl --device="platform::kbd_backlight" get)
-        #                 if test $led = "1"
-        #                         brightnessctl --device="platform::kbd_backlight" set 0 > /dev/null
-        #                 else
-        #                         brightnessctl --device="platform::kbd_backlight" set 1 > /dev/null
-        #                 end
-        #         else if test $argv = "1"
-        #                 brightnessctl --device="platform::kbd_backlight" set 1 > /dev/null
-        #         else if test $argv = "0"
-        #                 brightnessctl --device="platform::kbd_backlight" set 0 > /dev/null
-        #         end
-        # end
-        #
-        # function br --description "Set brightness"
-        #         if test -z $argv
-        #                 brightnessctl info | grep "Current brightness" | cut -d' ' -f 4
-        #         else
-        #                 brightnessctl set $argv% > /dev/null
-        #         end
-        # end
-
-        # Bluetoothctl
-        # function bl --description "Bluetooth control"
-        #         if test -z $argv
-        #                 bluetoothctl show | gr --color=never "Powered"
-        #         else if test $argv = "d"
-        #                 bluetoothctl disconnect
-        #         else if test $argv = "r"
-        #                 bluetoothctl disconnect; sleep 1; bluetoothctl connect 00:18:09:FE:CC:7F || bluetoothctl connect 3E:1A:D0:81:A0:79
-        #         else if test $argv = "c"
-        #                 bluetoothctl connect 00:18:09:FE:CC:7F || bluetoothctl connect 3E:1A:D0:81:A0:79
-        #         else if test $argv = "s"
-        #                 bluetoothctl show
-        #         else if test $argv = "1"
-        #                 if test (rfkill --output DEVICE,SOFT | grep "hci0" | awk '{print $2}') = "blocked"
-        #                         rfkill unblock bluetooth
-        #                 else
-        #                         bluetoothctl power on
-        #                 end
-        #         else if test $argv = "0"
-        #                 bluetoothctl disconnect; bluetoothctl power off
-        #         end
-        # end
-
-        # ========================================================================================
-
-        # function prime-run --description "Run program using the nvidia GPU"
-        #     __NV_PRIME_RENDER_OFFLOAD=1 __GLX_VENDOR_LIBRARY_NAME=nvidia __VK_LAYER_NV_optimus=NVIDIA_only $argv
-        # end
 
         function xc --description "Pipe to clipboard"
                 xclip -selection c
@@ -153,37 +64,6 @@ if status is-interactive
         function makedir --description "Make a new directory and cd into it"
                 mkdir -p "$argv" && cd "$argv"
         end
-
-        # function extract --description "Extract archives"
-        #         if test -f "$argv"
-        #                 switch "$argv"
-        #                         case "*.tar.gz"
-        #                                 tar -xzvf "$argv"
-        #                         case "*.tar.xz"
-        #                                 tar -xJvf "$argv"
-        #                         case "*.bz2"
-        #                                 bunzip2 "$argv"
-        #                         case "*.rar"
-        #                                 unrar x "$argv"
-        #                         case "*.tar"
-        #                                 tar -xvf "$argv"
-        #                         case "*.tbz2"
-        #                                 tar -xjvf "$argv"
-        #                         case "*.tgz"
-        #                                 tar -xzvf "$argv"
-        #                         case "*.zip"
-        #                                 unzip "$argv"
-        #                         case "*.Z"
-        #                                 uncompress "$argv"
-        #                         case "*.7z"
-        #                                 7z x "$argv"
-        #                         case "*"
-        #                                 printf "%s" "Unrecognized file extension"
-        #                 end
-        #         else
-        #                 printf "%s" "The file does not exist"
-        #         end
-        # end
 
         function hi --description "Search history file for a command"
                 history | fzf --no-sort --exact --no-mouse --tmux 80%,60% --height=50% --reverse | read -l result
@@ -227,27 +107,13 @@ if status is-interactive
                 rm -f $tempfile
         end
 
-        # function y --description "Yazi change dir"
-        #         set tmp (mktemp -t "yazi-cwd.XXXXXX")
-        #         yazi $argv --cwd-file="$tmp"
-        #         echo -e -n "\x1b[\x34 q" # changes to steady underline
-        #         if set cwd (command cat -- "$tmp"); and [ -n "$cwd" ]; and [ "$cwd" != "$PWD" ]
-        #                 builtin cd -- "$cwd"
-        #         end
-        #         rm -f -- "$tmp"
-        # end
-
         # =====================================================================
 
         # KEYBINDINGS
 
-        # bind --mode insert \ep 'pulsemixer; echo; commandline -f repaint'
-        # bind --mode insert \em 'cmus; echo; commandline -f repaint'
         bind --mode insert \er 'ranger; echo; commandline -f repaint'
-        # bind --mode insert \ey 'yazi; echo -e -n "\x1b[\x34 q"; commandline -f repaint'
         bind --mode insert \ee 'nvim .; echo; commandline -f repaint'
         bind --mode insert \et 'tx; echo; commandline -f repaint'
-        # bind --mode insert \ek 'kl; echo; commandline -f repaint'
         bind --mode insert \eh 'hi; echo; commandline -f repaint'
         bind --mode insert \ej 'jobs; echo; commandline -f repaint'
         bind --mode insert \ez 'zi; echo; commandline -f repaint'
