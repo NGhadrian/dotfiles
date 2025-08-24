@@ -101,7 +101,8 @@ when = 'test -n "$RANGER_LEVEL"'
 format = '[R$output ](bold #83af83)'
 
 [jobs]
-style = '#83af83'
+# style = '#83af83'
+style = 'white'
 format = '[$symbol$number ]($style)'
 symbol = '+'
 number_threshold = 1
